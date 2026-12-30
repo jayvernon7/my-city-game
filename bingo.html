@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b171d"><title>Bingo — Game Room</title>
+<link rel="stylesheet" href="./bingo.css">
+</head>
+<body>
+<header class="topbar"><a href="./index.html" class="back">← GAME ROOM</a><div class="brand">GAME <b>ROOM</b></div><span class="tag">BINGO NIGHT</span></header>
+<main class="shell">
+<section class="intro"><div class="eyebrow">LET'S PLAY TOGETHER</div><h1>Bingo<span>.</span></h1><p>A fresh card, a little luck, and the first one to five in a row wins.</p></section>
+<section class="setup panel" id="setup">
+<div class="section-title"><div><span class="step">01</span><h2>Set up your game</h2></div><span class="subtle">QUICK START</span></div>
+<div class="setup-grid"><label>Your name<input id="playerName" maxlength="20" value="Player 1" autocomplete="nickname"></label><label>Players<select id="playerCount"><option value="1">1 player · Practice</option><option value="2" selected>2 players</option><option value="3">3 players</option><option value="4">4 players</option></select></label></div>
+<button class="primary" id="startBtn">CREATE BINGO GAME <span>→</span></button>
+</section>
+<section class="game" id="game" hidden>
+<div class="gamebar"><div><span class="eyebrow">YOUR GAME</span><h2 id="gameTitle">Bingo night</h2></div><button class="ghost" id="newGame">NEW GAME ↻</button></div>
+<div class="call panel"><div><span class="eyebrow">NOW CALLING</span><div class="called-number" id="currentCall">—</div><p id="callStatus">Ready when you are.</p></div><button class="primary callbtn" id="callBtn">CALL NEXT NUMBER <span>↗</span></button></div>
+<div class="board-wrap"><div class="board-head"><h3>YOUR BINGO CARD</h3><span id="markedCount">0 MARKED</span></div><div class="bingo-card" id="bingoCard"><div class="letters"><b>B</b><b>I</b><b>N</b><b>G</b><b>O</b></div><div class="cells" id="cells"></div></div></div>
+<div class="bottom-grid"><section class="panel called-panel"><div class="section-title"><div><span class="step">02</span><h2>Called numbers</h2></div><span class="subtle" id="callCount">0 / 75</span></div><div id="calledList" class="called-list"><span class="empty">Numbers will appear here.</span></div></section>
+<section class="panel players-panel"><div class="section-title"><div><span class="step">03</span><h2>Players</h2></div></div><div id="playersList"></div></section></div>
+<div class="win-banner" id="winBanner" hidden><strong>BINGO!</strong><span id="winnerText"></span><button id="playAgain">PLAY AGAIN</button></div>
+<p class="note">Practice version · Game progress stays on this device for now. Multiplayer rooms are the next step.</p>
+</section>
+</main>
+<script type="module" src="./bingo.js"></script>
+</body></html>
