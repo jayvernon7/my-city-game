@@ -1,39 +1,81 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081b25">
-<title>My City — Home</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09151d">
+<title>Game Room — Play Together</title>
 <style>
-:root{color-scheme:dark}*{box-sizing:border-box}
-html,body{margin:0;height:100%;overflow:hidden}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% 25%,#27646c,#0a2631 58%,#071923);color:#eff8ef;display:grid;place-items:center;text-align:center}
-main{max-width:760px;padding:30px 20px;width:100%}
-.eyebrow{letter-spacing:4px;font-weight:800;color:#acd4c8;font-size:12px}
-h1{font-size:clamp(64px,13vw,145px);line-height:.95;margin:22px 0 12px;letter-spacing:-.09em;font-weight:1000}
-h1 span{color:#f6bd72}
-p{color:#c3dcda;font-size:clamp(14px,2vw,19px);line-height:1.6;max-width:550px;margin:20px auto 30px}
-a{display:inline-block;text-decoration:none;color:#122f30;background:#ffc47b;border:2px solid #ffe4b3;padding:18px 50px;border-radius:13px;font-weight:1000;font-size:19px;box-shadow:0 7px 0 #b26d3d,0 15px 40px #0008}
-a:hover{filter:brightness(1.07);transform:translateY(-2px)}
-.modeActions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:18px}
-.modeActions a{padding:17px 22px;font-size:15px;white-space:nowrap}
-.modeActions a.friendsAction{background:#b5e2d2;color:#123c37;border-color:#e4fff2;box-shadow:0 7px 0 #4a8175,0 15px 40px #0008}
-.modeActions a.controllerAction{background:#245e5c;color:#f0fff5;border-color:#7bc7ae;box-shadow:0 7px 0 #0d3e39,0 15px 40px #0008}
-.sub{margin-top:30px;font-size:11px;letter-spacing:2px;color:#9ebbb8}
+:root{color-scheme:dark;--bg:#09151d;--panel:#12232d;--muted:#9fb2bb;--gold:#f4bd76;--mint:#9bd8c2}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f5f7f4;background:radial-gradient(ellipse at 50% -15%,#28515a 0,#122c36 35%,#09151d 75%);padding:34px 22px 50px}
+main{width:min(1100px,100%);margin:auto}
+header{text-align:center;padding:35px 0 38px}
+.eyebrow{font-size:11px;letter-spacing:4px;font-weight:850;color:#a9cfc3}
+h1{font-size:clamp(42px,8vw,76px);letter-spacing:-.07em;line-height:.95;margin:17px 0 12px;font-weight:950}
+h1 span{color:var(--gold)}
+.intro{color:#bdcbd0;font-size:16px;line-height:1.6;margin:0 auto;max-width:560px}
+.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:8px 0 17px}
+.sectionHead h2{font-size:13px;letter-spacing:2px;margin:0;color:#d9e7e4}
+.sectionHead p{margin:0;color:#8299a2;font-size:12px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{position:relative;min-height:250px;border:1px solid #31505a;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,#1a3540,#10232d 75%);padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 45px #0003}
+.card:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-65px;top:-95px;background:#f4bd7612;filter:blur(2px)}
+.card>*{position:relative}.cardTop{display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:10px;letter-spacing:1.5px;font-weight:900;color:#c9ded8;border:1px solid #55736f;border-radius:99px;padding:7px 10px}
+.icon{font-size:36px;filter:drop-shadow(0 8px 12px #0005)}
+h3{font-size:27px;letter-spacing:-1px;margin:18px 0 7px}
+.desc{font-size:13px;line-height:1.55;color:#aec1c5;max-width:420px;margin:0}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+a.btn,span.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;padding:12px 16px;font-size:12px;font-weight:900;letter-spacing:.4px}
+.btn.primary{background:var(--gold);color:#253039;box-shadow:0 4px 0 #ad7448}
+.btn.secondary{border:1px solid #55717a;color:#e7f1ed;background:#18313b}
+.card.bingo{background:linear-gradient(145deg,#25483f,#122c2c 78%);border-color:#47776a}
+.card.bingo:before{background:#9bd8c21a}
+.card.bingo .badge{border-color:#5d9582;color:#c6eddf}
+.card.coming{min-height:185px;background:linear-gradient(145deg,#182b35,#101f28);border-style:dashed;opacity:.82}
+.card.coming:before{display:none}.card.coming h3{font-size:22px}
+.btn.disabled{background:#263943;color:#81969d;cursor:default}
+footer{text-align:center;color:#78909a;font-size:10px;letter-spacing:2px;margin-top:38px}
+@media(max-width:680px){body{padding:16px 14px 35px}header{padding:32px 0}.games{grid-template-columns:1fr}.card{min-height:225px}.sectionHead{align-items:start;flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
 <main>
-<div class="eyebrow">YOUR WORLD · YOUR BOARD · YOUR RULES</div>
-<h1>MY <span>CITY</span></h1>
-<p>Step onto your own 3D board. Roll the dice, follow your piece, and build your city.</p>
-<div class="modeActions">
-  <a href="./game.html?new=1&amp;mode=solo">▶ SOLO GAME</a>
-  <a href="./game.html?new=1&amp;mode=2" class="controllerAction">♟ LOCAL GAME</a>
-  <a href="./online.html" class="friendsAction">♟ PLAY WITH FRIENDS</a>
-  <a href="./controller.html" class="controllerAction">📱 PHONE CONTROLLER</a>
+<header>
+<div class="eyebrow">ONE ROOM · EVERYONE PLAYS</div>
+<h1>GAME <span>ROOM</span></h1>
+<p class="intro">Bring everybody together. Pick a game, invite your people, and let the fun begin.</p>
+</header>
+<div class="sectionHead"><h2>CHOOSE YOUR GAME</h2><p>More games are on the way.</p></div>
+<section class="games" aria-label="Available games">
+<article class="card">
+<div>
+<div class="cardTop"><span class="badge">AVAILABLE NOW</span><span class="icon" aria-hidden="true">🏙️</span></div>
+<h3>My City</h3>
+<p class="desc">Roll the dice, move around the board, buy properties and compete with friends in your own city.</p>
 </div>
-<div class="sub">3D BOARD GAME · EARLY PROTOTYPE</div>
+<div class="actions">
+<a class="btn primary" href="./online.html">PLAY WITH FRIENDS ↗</a>
+<a class="btn secondary" href="./game.html?new=1&amp;mode=solo">PLAY SOLO</a>
+</div>
+</article>
+<article class="card bingo">
+<div>
+<div class="cardTop"><span class="badge">UP NEXT</span><span class="icon" aria-hidden="true">🎱</span></div>
+<h3>Bingo</h3>
+<p class="desc">A multiplayer bingo night. Everyone gets a randomized card, the host calls numbers, and players race to complete a winning pattern.</p>
+</div>
+<div class="actions"><span class="btn disabled">COMING NEXT</span></div>
+</article>
+<article class="card coming">
+<div><div class="cardTop"><span class="badge">COMING SOON</span><span class="icon">🎤</span></div><h3>Family Feud</h3><p class="desc">Put your family's best answers to the test.</p></div>
+</article>
+<article class="card coming">
+<div><div class="cardTop"><span class="badge">COMING SOON</span><span class="icon">🂡</span></div><h3>Blackjack</h3><p class="desc">Take a seat at the table and try to beat the dealer.</p></div>
+</article>
+</section>
+<footer>GAME ROOM · MADE TO PLAY TOGETHER</footer>
 </main>
 </body>
 </html>
